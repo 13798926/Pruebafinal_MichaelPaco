@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prueba Final - Registro de Usuarios</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- React (UMD) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <h1>Registro & Lista — Prueba Final</h1>
+      <nav id="main-nav" class="nav">
+        <button id="menu-toggle" class="menu-toggle" aria-expanded="false">☰</button>
+        <ul class="nav-list">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#registro">Registro</a></li>
+          <li><a href="#lista">Usuarios</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="inicio" class="card">
+      <h2>Bienvenido</h2>
+      <p>Esta mini aplicación permite registrar y visualizar usuarios. Está responsive, valida con JavaScript y muestra el total de usuarios con un widget React.</p>
+      <div id="react-count" class="react-widget"></div>
+    </section>
+
+    <section id="registro" class="card">
+      <h2>Registro de usuario</h2>
+      <form id="form-registro" novalidate>
+        <label>Nombre completo
+          <input type="text" id="nombre" name="nombre" autocomplete="name" />
+          <small class="error" data-for="nombre"></small>
+        </label>
+
+        <label>Correo electrónico
+          <input type="email" id="correo" name="correo" autocomplete="email" />
+          <small class="error" data-for="correo"></small>
+        </label>
+
+        <label>Contraseña
+          <input type="password" id="password" name="password" />
+          <small class="error" data-for="password"></small>
+        </label>
+
+        <label>País
+          <select id="pais" name="pais">
+            <option value="">-- Selecciona --</option>
+            <option>Bolivia</option>
+            <option>Argentina</option>
+            <option>Chile</option>
+            <option>Uruguay</option>
+            <option>Perú</option>
+            <option>Brasil</option>
+          </select>
+          <small class="error" data-for="pais"></small>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" id="btn-registrar">Registrar</button>
+          <button type="button" id="btn-toggle-theme">Modo Oscuro</button>
+        </div>
+
+        <p id="msg-global" class="msg"></p>
+      </form>
+    </section>
+
+    <section id="lista" class="card">
+      <h2>Lista de usuarios registrados</h2>
+      <div class="table-wrap">
+        <table id="tabla-usuarios">
+          <thead><tr><th>Nombre</th><th>Correo</th><th>País</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Prueba Final - Michael</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
